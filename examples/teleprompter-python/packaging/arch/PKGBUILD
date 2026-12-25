@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds from the local source tree (no download):  cd packaging/arch && makepkg -f
+pkgname=teleprompter
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Fullscreen scrolling-script teleprompter that records you cleanly with webcam and microphone'
+arch=('any')
+url='https://codeberg.org/minervarr/teleprompter'
+license=('AGPL3')
+depends=('python' 'python-gobject' 'gtk4' 'ffmpeg')
+options=('!strip')
+
+build() {
+    cd "$startdir/../.."
+    python3 tools/build_pyz.py "$srcdir/teleprompter.pyz" --force
+}
+
+package() {
+    install -Dm755 "$srcdir/teleprompter.pyz" "$pkgdir/usr/lib/teleprompter/teleprompter.pyz"
+
+    # The app writes recordings/ and script.txt next to the archive, so each user
+    # gets a private copy in their own folder; /usr/lib is read-only.
+    install -Dm755 /dev/stdin "$pkgdir/usr/bin/teleprompter" <<'WRAP'
+#!/bin/sh
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/teleprompter"
+mkdir -p "$dir"
+cp -u /usr/lib/teleprompter/teleprompter.pyz "$dir/teleprompter.pyz"
+exec python3 "$dir/teleprompter.pyz" "$@"
+WRAP
+
+    install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/teleprompter.desktop" <<'DESK'
+[Desktop Entry]
+Type=Application
+Name=Teleprompter
+Comment=Read a timed script fullscreen while recording yourself
+Exec=teleprompter
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Video;
+DESK
+}

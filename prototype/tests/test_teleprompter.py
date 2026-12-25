@@ -22,9 +22,8 @@ import unittest
 from pathlib import Path
 
 # The app stays at the repository root; tests live in tests/.
-# The Python prototype lives in the sibling repository src-teleprompter (override: TP_SRC_DIR).
-_SRC = Path(os.environ.get("TP_SRC_DIR", Path(__file__).resolve().parents[2].parent / "src-teleprompter"))
-sys.path.insert(0, str(_SRC / "prototype"))
+# The Python prototype lives in this repository (prototype/): it is not a product.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import teleprompter as tp
 

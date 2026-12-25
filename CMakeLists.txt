@@ -44,8 +44,9 @@ if(Python3_FOUND)
            COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=${TPVK_SRC_DIR}/scripts/src
                    ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/scripts/tests -p test_*.py
            WORKING_DIRECTORY "${TPVK_SRC_DIR}")  # these tests look for the checkout root from the cwd
+  add_subdirectory(examples/teleprompter-python)
   add_test(NAME prototype_py_tests
-           COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1 TP_SRC_DIR=${TPVK_SRC_DIR}
+           COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1
                    ${Python3_EXECUTABLE} -m unittest discover -s prototype/tests
            WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()

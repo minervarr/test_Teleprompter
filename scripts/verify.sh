@@ -26,8 +26,8 @@ fi
 
 echo "== Python prototype parity"
 python3 -m unittest discover -s prototype/tests >/dev/null
-python3 "$SRC/prototype/tools/build_pyz.py" --force >/dev/null
-PY_TOTAL=$(python3 "$SRC/prototype/teleprompter.pyz" --print-timing "$SRC/prototype/samples/test-script.txt" | tail -1)
+python3 prototype/tools/build_pyz.py --force >/dev/null
+PY_TOTAL=$(python3 prototype/teleprompter.pyz --print-timing prototype/samples/test-script.txt | tail -1)
 echo "python: $PY_TOTAL"
 case "$PY_TOTAL" in
   *"0:23"*) ;;
