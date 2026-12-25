@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 HERE="$(pwd)"
-SRC="${TP_SRC_DIR:-$HERE/../src_TeleprompterVk}"
-# the tests find the checkout root from the cwd: run them inside src_TeleprompterVk
+SRC="${TP_SRC_DIR:-$HERE/../src-teleprompter}"
+# the tests find the checkout root from the cwd: run them inside src-teleprompter
 cd "$SRC"
 PYTHONPATH="$SRC/scripts/src" exec python3 -m unittest discover -s "$HERE/scripts/tests" -p 'test_*.py' -v

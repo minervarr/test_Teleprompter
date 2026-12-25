@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-# The program lives in the sibling repository src_TeleprompterVk (override: TP_SRC_DIR).
-SRC="${TP_SRC_DIR:-$(pwd)/../src_TeleprompterVk}"
+# The program lives in the sibling repository src-teleprompter (override: TP_SRC_DIR).
+SRC="${TP_SRC_DIR:-$(pwd)/../src-teleprompter}"
 export TP_SRC_DIR="$SRC"
 
 echo "== build (Debug)"
