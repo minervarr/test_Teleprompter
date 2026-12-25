@@ -31,6 +31,8 @@ include(CTest)
 
 # What used to be the top-level option; the whole program (GUI included) is built, as in the original.
 set(TP_BUILD_TESTS ON)
+# The sample script lives here, not in the program repository; the core loads it by default.
+set(TP_SAMPLE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/samples/test-script.txt" CACHE FILEPATH "Default sample script")
 add_subdirectory("${TPVK_SRC_DIR}" teleprompter_src)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")

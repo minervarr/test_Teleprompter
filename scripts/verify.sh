@@ -17,9 +17,9 @@ echo "== build tool tests"
 CPP_TOTAL=""
 if [ -x "$SRC/build/gui/teleprompter" ]; then
     echo "== sample timing"
-    "$SRC/build/gui/teleprompter" --print-timing "$SRC/samples/test-script.txt" | tail -1
-    "$SRC/build/gui/teleprompter" --print-timing --words "$SRC/samples/test-script.txt" >/dev/null
-    CPP_TOTAL=$("$SRC/build/gui/teleprompter" --print-timing "$SRC/samples/test-script.txt" | tail -1)
+    "$SRC/build/gui/teleprompter" --print-timing "$(pwd)/samples/test-script.txt" | tail -1
+    "$SRC/build/gui/teleprompter" --print-timing --words "$(pwd)/samples/test-script.txt" >/dev/null
+    CPP_TOTAL=$("$SRC/build/gui/teleprompter" --print-timing "$(pwd)/samples/test-script.txt" | tail -1)
 else
     echo "== sample timing skipped (no GUI binary)"
 fi
@@ -44,10 +44,10 @@ fi
 if [ -x "$SRC/build/gui/teleprompter" ] && [ -n "${WAYLAND_DISPLAY:-}" ]; then
     echo "== Vulkan capture"
     "$SRC/build/gui/teleprompter" --seek 8 --capture /tmp/teleprompter-verify.ppm \
-        "$SRC/samples/test-script.txt" >/dev/null 2>&1
+        "$(pwd)/samples/test-script.txt" >/dev/null 2>&1
     test -s /tmp/teleprompter-verify.ppm
     "$SRC/build/gui/teleprompter" --font opendyslexic --seek 8 \
-        --capture /tmp/teleprompter-verify-od.ppm "$SRC/samples/test-script.txt" >/dev/null 2>&1
+        --capture /tmp/teleprompter-verify-od.ppm "$(pwd)/samples/test-script.txt" >/dev/null 2>&1
     test -s /tmp/teleprompter-verify-od.ppm
     echo "captures: /tmp/teleprompter-verify.ppm /tmp/teleprompter-verify-od.ppm"
 fi
