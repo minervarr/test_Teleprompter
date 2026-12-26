@@ -1,23 +1,23 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# test-teleprompter: every test of Teleprompter_Vk. The program lives in a SIBLING repository
-# (src-teleprompter); the documentation in another (doc-teleprompter). The engines the program needs
-# (src-vulkan-canvas-engine, src-vulkan-font-engine, src-vulkan-compute-engine) are siblings of src-teleprompter. Nothing is
+# test_Teleprompter: every test of Teleprompter_Vk. The program lives in a SIBLING repository
+# (src_Teleprompter); the documentation in another (doc_Teleprompter). The engines the program needs
+# (src_VkCanvasLbLaw, src_VulkanFontEngine, src_VkCompute) are siblings of src_Teleprompter. Nothing is
 # nested; override the paths with the cache variables below.
 #
-#   cmake -S test-teleprompter -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+#   cmake -S test_Teleprompter -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
 #   cmake --build build && ctest --test-dir build --output-on-failure
 cmake_minimum_required(VERSION 3.22)
 project(teleprompter_vk_tests LANGUAGES C CXX)
 
-set(TPVK_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-teleprompter" CACHE PATH
-    "Path of the program repository (src-teleprompter)")
-set(TPVK_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-teleprompter" CACHE PATH
-    "Path of the documentation repository (doc-teleprompter); informational only, no test reads it")
+set(TPVK_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_Teleprompter" CACHE PATH
+    "Path of the program repository (src_Teleprompter)")
+set(TPVK_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Teleprompter" CACHE PATH
+    "Path of the documentation repository (doc_Teleprompter); informational only, no test reads it")
 get_filename_component(TPVK_SRC_DIR "${TPVK_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${TPVK_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${TPVK_SRC_DIR}/core/CMakeLists.txt")
   message(FATAL_ERROR
-    "test-teleprompter: the program (src-teleprompter) was not found at '${TPVK_SRC_DIR}'.\n"
-    "Place src-teleprompter next to test-teleprompter, or pass -DTPVK_SRC_DIR=/path/to/src-teleprompter.")
+    "test_Teleprompter: the program (src_Teleprompter) was not found at '${TPVK_SRC_DIR}'.\n"
+    "Place src_Teleprompter next to test_Teleprompter, or pass -DTPVK_SRC_DIR=/path/to/src_Teleprompter.")
 endif()
 
 # The original tests are Debug-only (the helper enforces it).

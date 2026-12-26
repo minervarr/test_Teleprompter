@@ -1,5 +1,5 @@
-# Python/GTK4 teleprompter, kept as an example (not a product): the former repository src-teleprompter-python.
-# Standard library unittest, no display needed (73 tests). Included from the root CMakeLists of test-teleprompter.
+# Python/GTK4 teleprompter, kept as an example (not a product): the former repository src_TeleprompterPython.
+# Standard library unittest, no display needed (73 tests). Included from the root CMakeLists of test_Teleprompter.
 set(TELEPROMPTER_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 
 

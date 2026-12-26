@@ -1,5 +1,5 @@
 """Smoke tests of the teleprompter command line (no display, no camera needed).
-usage: smoke.py <src-teleprompter-python dir> <data dir with script.txt>"""
+usage: smoke.py <src_TeleprompterPython dir> <data dir with script.txt>"""
 import subprocess, sys
 from pathlib import Path
 

@@ -1,5 +1,5 @@
 """Original check from AGENTS.md: py_compile of the python files (in memory: nothing is written into src_).
-usage: compile_check.py <src-teleprompter-python dir> <test tests dir>"""
+usage: compile_check.py <src_TeleprompterPython dir> <test tests dir>"""
 import sys
 from pathlib import Path
 

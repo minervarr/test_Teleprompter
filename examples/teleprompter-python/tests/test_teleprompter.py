@@ -22,8 +22,8 @@ import unittest
 from pathlib import Path
 
 # The app stays at the repository root; tests live in tests/.
-# src-teleprompter-python is a sibling repository; TELEPROMPTER_SRC_DIR (set by ctest) overrides the default.
-sys.path.insert(0, os.environ.get("TELEPROMPTER_SRC_DIR", str(Path(__file__).resolve().parent.parent.parent / "src-teleprompter-python")))
+# src_TeleprompterPython is a sibling repository; TELEPROMPTER_SRC_DIR (set by ctest) overrides the default.
+sys.path.insert(0, os.environ.get("TELEPROMPTER_SRC_DIR", str(Path(__file__).resolve().parent.parent.parent / "src_TeleprompterPython")))
 
 import teleprompter as tp
 
