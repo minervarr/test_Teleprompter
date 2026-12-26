@@ -14,7 +14,7 @@ set(TPVK_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_Teleprompter" CACHE PATH
 set(TPVK_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_Teleprompter" CACHE PATH
     "Path of the documentation repository (doc_Teleprompter); informational only, no test reads it")
 get_filename_component(TPVK_SRC_DIR "${TPVK_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
-if(NOT EXISTS "${TPVK_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${TPVK_SRC_DIR}/core/CMakeLists.txt")
+if(NOT EXISTS "${TPVK_SRC_DIR}/CMakeLists.txt" OR NOT EXISTS "${TPVK_SRC_DIR}/include/teleprompter/script.hh")
   message(FATAL_ERROR
     "test_Teleprompter: the program (src_Teleprompter) was not found at '${TPVK_SRC_DIR}'.\n"
     "Place src_Teleprompter next to test_Teleprompter, or pass -DTPVK_SRC_DIR=/path/to/src_Teleprompter.")
@@ -43,7 +43,7 @@ add_subdirectory(tests)
 find_package(Python3 COMPONENTS Interpreter)
 if(Python3_FOUND)
   add_test(NAME builder_py_tests
-           COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=${TPVK_SRC_DIR}/scripts/src
+           COMMAND ${CMAKE_COMMAND} -E env PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=${CMAKE_CURRENT_SOURCE_DIR}/scripts/src
                    ${Python3_EXECUTABLE} -m unittest discover -s ${CMAKE_CURRENT_SOURCE_DIR}/scripts/tests -p test_*.py
            WORKING_DIRECTORY "${TPVK_SRC_DIR}")  # these tests look for the checkout root from the cwd
   add_subdirectory(examples/teleprompter-python)

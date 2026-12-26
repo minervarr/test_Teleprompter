@@ -4,3 +4,5 @@ build_*/
 __pycache__/
 *.pyc
 compile_commands.json
+.clangd
+.cache/

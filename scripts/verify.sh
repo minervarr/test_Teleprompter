@@ -6,7 +6,7 @@ SRC="${TP_SRC_DIR:-$(pwd)/../src_Teleprompter}"
 export TP_SRC_DIR="$SRC"
 
 echo "== build (Debug)"
-"$SRC/scripts/build.sh" build --debug
+T="$(pwd)"; (cd "$SRC" && "$T/scripts/build.sh" build --debug)
 
 echo "== C++ core tests"
 ctest --test-dir "$SRC/build" --output-on-failure
