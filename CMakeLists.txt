@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # test_Teleprompter: every test of Teleprompter_Vk. The program lives in a SIBLING repository
 # (src_Teleprompter); the documentation in another (doc_Teleprompter). The engines the program needs
-# (src_VkCanvasLbLaw, src_VulkanFontEngine, src_VkCompute) are siblings of src_Teleprompter. Nothing is
+# (src_VkCanvasLbLaw with its bundled src_VulkanFontEngine) are the submodule third_party/ of src_Teleprompter. Nothing is
 # nested; override the paths with the cache variables below.
 #
 #   cmake -S test_Teleprompter -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
